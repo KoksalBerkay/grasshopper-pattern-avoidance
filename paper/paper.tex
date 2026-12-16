@@ -1,0 +1,461 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hmargin=28mm,vmargin=23mm]{geometry}
+\usepackage{booktabs}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Binary and simultaneous ternary avoidance of grasshopper patterns},
+  pdfauthor={K\"{o}ksal Berkay Denkta\c{s}},
+  pdfsubject={Grasshopper avoidance; Problem 23 and Conjecture 26 of Debski, Pastwa and Wesek}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\word}[1]{\texttt{#1}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\title[Binary and simultaneous ternary grasshopper avoidance]{Binary and simultaneous ternary avoidance of grasshopper patterns}
+\author{K\"{o}ksal Berkay Denkta\c{s}}
+\thanks{Author ORCID: \href{https://orcid.org/0009-0008-9261-1007}{0009-0008-9261-1007}.}
+\date{18 December 2026}
+\subjclass[2020]{68R15, 05D40}
+\keywords{Grasshopper avoidance, pattern avoidance, bounded jumps, square-free words}
+
+\begin{document}
+\begin{abstract}
+I study two ways of avoiding patterns when a reader may jump
+forward by any distance from \(1\) to \(j\).
+If the text can depend on the pattern, two symbols suffice for
+every pattern on at most \(k\) variables of length at least
+\((12j(j+1))^k\). If one text must avoid all sufficiently long
+two-variable patterns, three symbols are necessary and sufficient.
+A single infinite ternary word avoids every such pattern of length
+at least \(3j+1\). The constructions answer Problem 23 and
+Conjecture 26 of D\k{e}bski, Pastwa, and W\k{e}sek.
+\end{abstract}
+\maketitle
+
+\section{The two avoidance questions}
+
+A pattern \(P\) is a nonempty word over variables. A substitution
+\(h\) assigns a nonempty word to each variable and extends by
+concatenation. Different variables can have the same image. For
+example, \(h(X)=\word{01}\) and \(h(Y)=\word{0}\) give
+\(h(XYX)=\word{01001}\).
+
+A \emph{\(j\)-reading} of a finite or infinite text \(W\) chooses
+positions \(i_1<\cdots<i_\ell\) with
+\(1\le i_{r+1}-i_r\le j\), and spells
+\(W_{i_1}\cdots W_{i_\ell}\). It realizes \(P\) if the result is
+\(h(P)\) for some substitution \(h\). For example, the zero-based
+positions \(0,1,3,5,6\) in \(\word{0110001}\) realize \(XYX\)
+with jumps of at most two and the substitution above.
+
+D\k{e}bski, Pastwa, and W\k{e}sek \cite{DPW} proved that for \(j=2\)
+each sufficiently long two-variable pattern can be avoided by
+arbitrarily long ternary words. Their Problem~23 asks whether two
+symbols suffice. Their Conjecture~26 asks whether three suffice
+at every jump bound.
+
+\begin{theorem}\label{thm:binary}
+Let \(j,k\ge1\) and \(n\ge0\). If a pattern \(P\) on at most
+\(k\) variables has length at least \((12j(j+1))^k\), there is a
+binary word of length \(n\) with no \(j\)-reading that realizes
+\(P\).
+\end{theorem}
+
+\begin{theorem}\label{thm:simultaneous}
+For every \(j\ge1\), there is an infinite ternary word \(T_j\)
+such that any pattern on at most two variables realized by a
+\(j\)-reading of \(T_j\) has length at most \(3j\).
+\end{theorem}
+
+Theorem~\ref{thm:binary} answers Problem~23 with \(j=k=2\), for
+which the sufficient length is \(5184\). It also implies the
+existence statement of Conjecture~26. Theorem~\ref{thm:simultaneous}
+gives a single avoiding word at each jump bound, with a linear
+threshold.
+
+These two choices have different minimum alphabet sizes. For a
+fixed pattern, a unary text of length \(\abs P\) realizes it by
+mapping each variable to the only letter. For simultaneous
+avoidance, every binary factor of length \(m\) gives a pattern of
+length \(m\): rename its two symbols as variables and use unit
+jumps. Thus no infinite binary word can avoid all sufficiently
+long patterns on at most two variables.
+
+Both proofs use runs of length at least \(j\), since an
+admissible jump cannot pass over an entire such run. In the
+ternary construction, the sequence of run labels is square-free.
+In the binary construction, the labels alternate and the run
+lengths encode a four-letter auxiliary word. This lets a
+realization force a factor that can be excluded by counting.
+
+\section{One ternary word for all long patterns}
+
+A square is a contiguous factor \(UU\) with \(U\) nonempty. Choose
+an infinite square-free ternary word \(S\), and define \(T_j\) by
+repeating each letter of \(S\) exactly \(j\) times. A concrete
+square-free source and its proof are given in Appendix~\ref{sec:source}.
+Write \(\rho(w)\) for the result of keeping one copy of each maximal
+constant run of \(w\). For example,
+\(\rho(\word{21102200})=\word{21020}\).
+
+\begin{figure}[htbp]
+\centering
+\begingroup\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l*{15}{c}@{}}
+\toprule
+Position & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14\\
+\midrule
+Text & 2 & 2 & 2 & 1 & 1 & 1 & 0 & 0 & 0 & 2 & 2 & 2 & 0 & 0 & 0\\
+Reading & $\cdot$ & 2 & $\cdot$ & 1 & 1 & $\cdot$ & $\cdot$ & 0 &
+  $\cdot$ & 2 & 2 & $\cdot$ & 0 & $\cdot$ & 0\\
+\bottomrule
+\end{tabular}
+\endgroup
+\caption{A \(3\)-reading of the beginning of \(T_3\). Dots mark
+unselected positions. The readout contracts to \(\word{21020}\).}
+\label{fig:stretch}
+\end{figure}
+
+\begin{lemma}\label{lem:read}
+The contraction of any nonempty \(j\)-reading of \(T_j\) is a
+contiguous factor of \(S\). A monochromatic reading has length at
+most \(j\).
+\end{lemma}
+
+\begin{proof}
+A jump that skips an entire stretched block has length at least
+\(j+1\). Thus the visited blocks are consecutive, and adjacent
+blocks differ because \(S\) is square-free. Contraction produces
+their labels in order. A monochromatic reading can therefore visit
+only one block, which has \(j\) positions.
+\end{proof}
+
+\begin{lemma}\label{lem:monosquare}
+Suppose \(w\) is a \(j\)-reading of \(T_j\) and
+\(\rho(w)=\rho(UU)\) for some nonempty word \(U\). Then \(w\) is
+monochromatic.
+\end{lemma}
+
+\begin{proof}
+Set \(V=\rho(U)\). If the endpoints of \(V\) differ, the two copies
+do not merge at the join and \(\rho(UU)=VV\), a square. If both
+endpoints are \(a\), write \(V=Ra\). Then \(\rho(UU)=RRa\), because
+only one copy of \(a\) disappears at the join. For example, \(V=\word{010}\) gives
+\(\word{01}\,\word{01}\,\word{0}\).
+By Lemma~\ref{lem:read}, \(\rho(w)\) is square-free, so in the
+second case the prefix \(RR\) forces \(R\) to be empty. The
+only remaining contraction has one symbol.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:simultaneous}]
+Assume a \(j\)-reading spells \(h(P)\).
+Every contiguous piece of a readout is itself a readout.
+If a variable run \(X^a\) has \(a\ge 2\), its image contains the
+readout \(h(X)h(X)\). By Lemma~\ref{lem:monosquare}, \(h(X)\)
+is monochromatic. All \(a\) copies then fit in a single stretched
+block, so \(a\le j\). Also
+\(\rho(h(X^a))=\rho(h(X))\). The same length bound and contraction identity hold for
+\(a=1\) and for runs of \(Y\). With at most three runs, this
+gives \(\abs P\le3j\).
+
+If \(P\) has at least four runs, rename the variables so that
+the first three runs and the first letter of the fourth give
+the prefix \(X^aY^bX^cY\), where \(a,b,c>0\). Contracting individual pieces
+before contracting their concatenation changes nothing; only equal
+letters at a join can merge. Thus
+\[
+  \rho\bigl(h(X^aY^bX^cY)\bigr)
+   =\rho\bigl((h(X)h(Y))^2\bigr).
+\]
+Lemma~\ref{lem:monosquare} forces this prefix image to be
+monochromatic. Both variables occur in it, so their two fixed images
+use the same single symbol. The whole readout is monochromatic,
+and \(\abs P\le\abs{h(P)}\le j\) by Lemma~\ref{lem:read}.
+\end{proof}
+
+The explicit word \(S\) in Appendix~\ref{sec:source} has
+\(\word{020}\) at positions \(2,3,4\). Their stretched
+factor is \(0^j2^j0^j\), and reading every position with
+\(X\mapsto 0\), \(Y\mapsto 2\) realizes \(X^jY^jX^j\), of length
+\(3j\). Hence \(3j+1\) is the smallest simultaneous threshold for
+this construction.
+
+\section{Binary avoidance for a fixed pattern}
+
+Fix the pattern \(P\). I first treat the case in which each
+variable occurs often. The construction uses two run lengths,
+\(j\) and \(L=j(j+1)\). A \emph{control token} is a pair
+\((b_0,b_1)\in\{0,1\}^2\). To print it in binary, I place a zero-run
+before a one-run. For each of these runs, a token bit \(0\) means
+length \(j\) and a token bit \(1\) means length \(L\). This gives
+four possible control tokens, distinct from the two actual output
+symbols. Token boundaries always change from a one to a zero.
+
+\begin{figure}[htbp]
+\centering
+\begingroup\scriptsize\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}l*{24}{c}@{}}
+\toprule
+Control token &
+  \multicolumn{8}{c}{\((0,1)\)} &
+  \multicolumn{8}{c}{\((1,0)\)} &
+  \multicolumn{8}{c}{\((0,1)\)}\\
+\cmidrule(lr){2-9}\cmidrule(lr){10-17}\cmidrule(lr){18-25}
+Index &0&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&16&17&18&19&20&21&22&23\\
+Text  &0&0&1&1&1&1&1&1&0&0&0&0&0&0&1&1&0&0&1&1&1&1&1&1\\
+Read  &$\cdot$&$\cdot$&$\cdot$&1&$\cdot$&1&$\cdot$&1&
+       $\cdot$&0&$\cdot$&0&$\cdot$&0&$\cdot$&1&
+       $\cdot$&0&$\cdot$&1&$\cdot$&$\cdot$&$\cdot$&$\cdot$\\
+Token in readout &
+  \multicolumn{8}{c}{discard} &
+  \multicolumn{8}{c}{keep} &
+  \multicolumn{8}{c}{discard}\\
+\bottomrule
+\end{tabular}
+\endgroup
+\caption{A \(2\)-reading through three tokens. Its readout splits
+as \(\word{111}\mid\word{0001}\mid\word{01}\). The middle pair
+has three zeros and one one, giving the token \((1,0)\).
+Dots mark unselected positions.}
+\label{fig:read}
+\end{figure}
+
+A run of length at least \(j\) cannot be skipped by a \(j\)-reading
+with selected positions on both sides: jumping over it would take
+a gap of at least \(j+1\). So the readout preserves the order of the
+runs it crosses. A short run yields at most \(j\) letters. To
+identify a crossed long run, consider the last selection before
+that run and the first selection after it. Their distance is at least
+\(L+1\). If the run contributes \(s\) selected letters, the distance
+is at most \(j(s+1)\). Thus a crossed long run contributes at least
+\(j+1\) letters, and the criterion \(s>j\) recovers its bit.
+
+Pair each zero-run in the readout with the following one-run, using
+an empty zero-run at the start if it begins with ones, and an empty
+one-run at the end if it ends with zeros. A readout of length greater
+than \(2L\) touches at least two tokens. The first and last tokens may be read only partially, but
+the first touched token must contribute from its one-run, the last from its zero-run, and
+every token between them contributes letters from both runs. The change from one to zero marks each boundary between
+touched tokens. The parser therefore produces one pair per touched
+token, as in Figure~\ref{fig:read}.
+
+Discard the first and last pairs. For a retained pair, the preceding
+and following touched tokens each supply a selected letter. Hence
+both runs of that pair have selections on both sides, and the count
+test above recovers both bits. Write \(D_j(R)\) for this decoder
+applied to a binary word \(R\), returning the empty word if the parser
+produces at most two pairs.
+
+\begin{lemma}\label{lem:decode}
+If a \(j\)-reading of an encoded control word spells \(R\) with
+\(\abs R>2L\), then \(D_j(R)\) is a contiguous factor of that control
+word and
+\[
+  \abs R \le 2L\bigl(\abs{D_j(R)}+2\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+The parsing argument recovers the interior factor. Each touched
+token, including each endpoint, has length at most \(2L\).
+\end{proof}
+
+\subsection{Short descriptions for forbidden factors}
+
+Fix \(P\) and suppose each variable appears at least \(M=12L\)
+times. Order the variables and concatenate their substitution images.
+Record each bit together with a delimiter bit, which is \(1\) at the
+end of each image and \(0\) elsewhere. This gives a word \(c\) over
+the four-letter alphabet of pairs, of length
+\(\abs c=\sum_X\abs{h(X)}\). For instance, \(X\mapsto\word{01}\)
+and \(Y\mapsto\word{0}\) give \((0,0)(1,1)(0,1)\). The delimiters
+recover the images in the chosen order. Codes that fail to specify
+a substitution can be ignored.
+
+An occurrence produces a readout \(R\) with
+\(\abs R\ge M\abs c>2L\). By Lemma~\ref{lem:decode} it forces the
+control factor \(v=D_j(R)\) with
+\[
+    12L\abs c\le \abs R\le 2L(\abs v+2).
+\]
+Thus \(6\abs c\le\abs v+2\), and \(\abs v\ge4\abs c\) because
+\(c\) is nonempty. For every valid code \(c\), I therefore
+forbid the word \(v=D_j(h(P))\) it determines whenever
+\(\abs v\ge4\abs c\). This may forbid more words than necessary
+but catches every actual occurrence.
+
+\begin{lemma}\label{lem:count}
+Use a four-letter alphabet. For each nonempty code \(c\),
+forbid at most one word of length at least \(4\abs c\) as
+a factor. For every \(n\) there is a word of length \(n\)
+containing none of the forbidden factors.
+\end{lemma}
+
+\begin{proof}
+Let \(G_n\) count the good words of length \(n\), those avoiding
+all forbidden factors. The empty word is good. I inductively
+prove \(G_n\ge2G_{n-1}\) for \(n\ge1\). Prepending a letter to a
+good word gives \(4G_{n-1}\) candidates. A newly formed forbidden
+factor must be a prefix.
+
+A code of length \(d\) describes at most one forbidden prefix.
+If that prefix has length \(r\le n\), each completion is a suffix
+of the good word of length \(n-1\) used to form the candidate.
+There are at most \(G_{n-r}\) such suffixes, and the earlier
+doublings give \(G_{n-r}\le 2^{1-r}G_{n-1}\). Since \(r\ge4d\)
+and there are \(4^d\) codes of length \(d\), at most
+\[
+ G_{n-1}\sum_{d=1}^{\lfloor n/4\rfloor}4^d 2^{1-4d}
+ =2G_{n-1}\sum_{d=1}^{\lfloor n/4\rfloor}4^{-d}
+ <\tfrac23 G_{n-1}
+\]
+candidates are excluded, even counting duplicates. The remaining
+candidates give \(G_n\ge 2G_{n-1}\), closing the induction.
+\end{proof}
+
+This counting step follows the elementary forbidden-factor approach
+of \cite{BG,Rosenfeld}. The decoder is what gives the length saving
+needed to apply it here. Encode a good control word of length \(n\);
+it gives a binary text of length at least \(n\) with no occurrence
+of \(P\). Taking its first \(n\) letters proves the theorem when
+all variables are frequent.
+
+\subsection{When a variable is rare}
+
+\begin{proof}[Proof of Theorem~\ref{thm:binary}]
+Induct on \(k\), allowing \(k=0\) as a vacuous base case since the
+threshold is then one. If a variable has \(r<M\) occurrences,
+they split \(P\) into \(r+1\) possibly empty contiguous pieces omitting that variable. If
+every piece had length below \(M^{k-1}\), then
+\[
+  \abs P\le r+(r+1)(M^{k-1}-1)
+          \le M^k-1,
+\]
+a contradiction. One piece is thus long enough for the induction
+hypothesis on at most \(k-1\) variables. A realization of all of
+\(P\) would realize that contiguous piece with the same
+substitutions and the same jump limit, so an avoiding text for
+the piece also avoids \(P\). If no variable is rare, the
+frequent-variable case proved above applies.
+\end{proof}
+
+\section{Scope and formalization}
+
+The binary theorem uses a common alphabet for all positions.
+The list variant of grasshopper avoidance allows the permitted
+symbols to vary with position.
+Ochem and Rosenfeld~\cite[Section~5]{OR} give a four-variable
+counterexample to the conjecture that ordinary avoidability
+implies grasshopper avoidability. Bounds for powers with bounded
+gaps~\cite{Frac} and for grasshopper squares and cubes~\cite{CLR}
+treat specific patterns; the two theorems here quantify over patterns
+of sufficient length.
+
+The repository contains both Lean~4.36.0 developments.
+In \word{BinaryGrasshopper.lean}, \word{labelled\_avoidance} and
+\word{problem23} formalize Theorem~\ref{thm:binary} and its
+specialization. The Lean counting proof groups substitution codes
+by prefix and proves the doubling bound used above.
+In \word{Grasshopper.lean}, \word{infinite\_solution} formalizes
+Theorem~\ref{thm:simultaneous}, and \word{sharp\_here} verifies
+the example of length \(3j\). The script \word{check.sh} checks
+both developments and their axiom dependencies.
+
+\appendix
+\section{An explicit square-free word}\label{sec:source}
+
+I give a self-contained derivation of the classical source used
+in the ternary construction; see also \cite[Sections~3--4]{Offner}. Use the Thue--Morse bits
+\[
+  t_0=0,\qquad t_{2n}=t_n,\qquad
+  t_{2n+1}=1-t_n.
+\]
+Set \(S_n=1+t_{n+1}-t_n\). Thus a fall, equality, or rise gives
+\(0,1,\) or \(2\), respectively. The word \(S\) begins
+\(\word{210201210120210}\), and \(T_j(i)=S_{\lfloor i/j\rfloor}\),
+with zero-based indices.
+
+\begin{lemma}\label{lem:source}
+The word \(S\) is square-free.
+\end{lemma}
+
+\begin{proof}
+First suppose the bits have an overlap: for some \(s\) and some
+positive \(p\),
+\[
+  t_{s+i}=t_{s+p+i}\qquad (0\le i\le p).
+\]
+Choose the smallest such \(p\). If it is even, use the even
+offsets \(i\) and halve both indices, rounding down.
+The equalities give an overlap of period \(p/2\):
+both compared indices have the same parity, and in the odd case
+both complements cancel. If \(p\) is odd, each adjacent pair
+starting at \(s+i\), \(0\le i<p\), is equal to the pair \(p\)
+places later. One of the two pairs starts at an even index, hence
+its entries differ. It follows that the bits from \(s\) through
+\(s+p\) alternate for an odd number of steps. Their endpoints
+differ, contradicting the equality at \(i=0\).
+
+Suppose a square of period \(p\) starts at \(s\) in \(S\).
+For \(0\le i<p\), the equality \(S_{s+i}=S_{s+p+i}\) says
+that \(t_{s+p+i}-t_{s+i}\) is unchanged when \(i\) increases
+by one. Call its common value \(d\). At the endpoints this gives
+\(t_{s+2p}-t_s=2d\). The left side is \(-1,0,\) or \(1\), so
+\(d=0\). This is the forbidden overlap.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{DPW}
+M.~D\k{e}bski, U.~Pastwa, and K.~W\k{e}sek,
+\emph{Grasshopper avoidance of patterns},
+Electron. J. Combin. \textbf{23} (2016), no.~4, P4.17.
+\href{https://doi.org/10.37236/6210}{doi:10.37236/6210}.
+
+\bibitem{BG}
+J.~P. Bell and T.~L. Goh,
+\emph{Exponential lower bounds for the number of words of uniform
+length avoiding a pattern},
+Inform. Comput. \textbf{205} (2007), no.~9, 1295--1306.
+\href{https://doi.org/10.1016/j.ic.2007.02.004}{doi:10.1016/j.ic.2007.02.004}.
+
+\bibitem{Rosenfeld}
+M.~Rosenfeld,
+\emph{Another approach to non-repetitive colorings of graphs of
+bounded degree},
+Electron. J. Combin. \textbf{27} (2020), no.~3, P3.43.
+\href{https://doi.org/10.37236/9667}{doi:10.37236/9667}.
+
+\bibitem{Offner}
+C.~D. Offner, \emph{Repetitions of words and the Thue--Morse sequence},
+expository notes, University of Massachusetts Boston.
+\href{https://www.cs.umb.edu/~offner/files/thue.pdf}{Author's copy}.
+
+\bibitem{OR}
+P.~Ochem and M.~Rosenfeld, \emph{On some interesting ternary formulas},
+Electron. J. Combin. \textbf{26} (2019), no.~1, P1.12.
+\href{https://doi.org/10.37236/7901}{doi:10.37236/7901}.
+
+\bibitem{Frac}
+J.~Chybowska-Sok\'o\l{} et al.,
+\emph{Fractional meanings of nonrepetitiveness},
+J. Combin. Theory Ser. A \textbf{189} (2022), 105598.
+\href{https://doi.org/10.1016/j.jcta.2022.105598}{doi:10.1016/j.jcta.2022.105598}.
+
+\bibitem{CLR}
+M.~Crochemore, T.~Lecroq, and W.~Rytter,
+\emph{Problem 143: Avoiding grasshopper repetitions},
+online extension to \emph{125 Problems in Text Algorithms} (2025).
+\href{https://125-problems.univ-eiffel.fr/problem143.php}{Problem page}.
+
+\end{thebibliography}
+
+\section*{AI Usage Declaration}
+I used GPT 6.3 Astra for literature search, proof development,
+Lean formalization, and initial manuscript drafting. Gemini 4 Neon
+reviewed the manuscript and edited the exposition.
+
+\end{document}

@@ -1,0 +1,8 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Grasshopper.source_free' depends on axioms: [propext, Quot.sound]
+'Grasshopper.pattern_bound' depends on axioms: [propext, Quot.sound]
+'Grasshopper.infinite_solution' depends on axioms: [propext, Quot.sound]
+'Grasshopper.finite_solution' depends on axioms: [propext, Quot.sound]
+'Grasshopper.conjecture_26' depends on axioms: [propext, Quot.sound]
+'Grasshopper.sharp_here' depends on axioms: [propext, Quot.sound]
+PASS: six declarations checked; the only axioms are propext and Quot.sound.
